@@ -12,11 +12,11 @@ export function QRCodeCard() {
 
   const { data: qrCodeData } = useQuery({
     queryKey: ['/api/qr-code'],
-    refetchInterval: status?.ready ? false : 3000,
+refetchInterval: (status as any)?.ready ? false : 3000,
   });
 
-  const isAuthenticated = status?.ready;
-  const qrCodeUrl = qrCodeData?.qrCode;
+const isAuthenticated = (status as any)?.ready;
+const qrCodeUrl = (qrCodeData as any)?.qrCode;
 
   return (
     <Card className="p-6" data-testid="card-qr-code">

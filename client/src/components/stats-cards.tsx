@@ -11,7 +11,7 @@ export function StatsCards() {
   const cards = [
     {
       title: "Messages Sent",
-      value: stats?.stats?.messagesSent || 0,
+value: (stats as any)?.stats?.messagesSent || 0,
       change: "+12% from yesterday",
       changeColor: "text-whatsapp",
       icon: Send,
@@ -21,7 +21,7 @@ export function StatsCards() {
     },
     {
       title: "Messages Received", 
-      value: stats?.stats?.messagesReceived || 0,
+value: (stats as any)?.stats?.messagesReceived || 0,
       change: "+8% from yesterday",
       changeColor: "text-blue-500",
       icon: Inbox,
@@ -31,7 +31,7 @@ export function StatsCards() {
     },
     {
       title: "Active Chats",
-      value: stats?.stats?.activeChats || 0,
+value: (stats as any)?.stats?.activeChats || 0,
       change: "+3 new today",
       changeColor: "text-purple-500",
       icon: Users,
@@ -41,7 +41,7 @@ export function StatsCards() {
     },
     {
       title: "API Requests",
-      value: stats?.stats?.apiRequests || 0,
+value: (stats as any)?.stats?.apiRequests || 0,
       change: "+24% from yesterday",
       changeColor: "text-orange-500",
       icon: TrendingUp,

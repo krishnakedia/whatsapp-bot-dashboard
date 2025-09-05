@@ -74,9 +74,11 @@ export class MemStorage implements IStorage {
   async createMessage(insertMessage: InsertMessage): Promise<Message> {
     const id = randomUUID();
     const message: Message = { 
-      ...insertMessage, 
+      ...insertMessage,
       id, 
       timestamp: new Date(),
+      type: insertMessage.type || "text",
+      isFromMe: insertMessage.isFromMe || false,
     };
     this.messages.set(id, message);
     return message;

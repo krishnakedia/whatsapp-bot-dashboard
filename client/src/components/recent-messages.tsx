@@ -10,7 +10,7 @@ export function RecentMessages() {
     refetchInterval: 10000,
   });
 
-  const messages = messagesData?.messages || [];
+const messages = (messagesData as any)?.messages || [];
 
   const getInitials = (from: string) => {
     // Extract name from phone number or chat ID - simplified for demo

@@ -52,11 +52,11 @@ export function Sidebar() {
             <span 
               className={cn(
                 "status-indicator text-xs font-medium pl-3",
-                status?.ready ? "status-connected text-whatsapp" : "status-disconnected text-red-500"
+(status as any)?.ready ? "status-connected text-whatsapp" : "status-disconnected text-red-500"
               )}
               data-testid="status-whatsapp-client"
             >
-              {status?.ready ? "Connected" : "Disconnected"}
+{(status as any)?.ready ? "Connected" : "Disconnected"}
             </span>
           </div>
           <div className="flex items-center justify-between">
@@ -71,7 +71,7 @@ export function Sidebar() {
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">Session</span>
             <span className="text-xs text-muted-foreground" data-testid="text-session-status">
-              {status?.connected ? "Persistent" : "Not Available"}
+{(status as any)?.connected ? "Persistent" : "Not Available"}
             </span>
           </div>
         </div>
@@ -87,9 +87,9 @@ export function Sidebar() {
             return (
               <li key={item.href}>
                 <Link href={item.href}>
-                  <a 
+                  <span 
                     className={cn(
-                      "flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors",
+                      "flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors cursor-pointer",
                       isActive 
                         ? "bg-accent text-accent-foreground" 
                         : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
@@ -98,7 +98,7 @@ export function Sidebar() {
                   >
                     <Icon className="w-4 h-4" />
                     {item.label}
-                  </a>
+                  </span>
                 </Link>
               </li>
             );
